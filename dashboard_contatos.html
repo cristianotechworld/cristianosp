@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard de Contatos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    h1 {
+      color: #101820;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background-color: #101820;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Contatos Recebidos</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Mensagem</th>
+        <th>Data de Envio</th>
+      </tr>
+    </thead>
+    <tbody id="contatos-body">
+      <!-- Dados virão do backend -->
+    </tbody>
+  </table>
+
+  <script>
+    fetch("http://localhost:3000/api/contatos")
+      .then(response => response.json())
+      .then(data => {
+        const tbody = document.getElementById("contatos-body");
+        data.forEach(contato => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${contato.id}</td>
+            <td>${contato.nome}</td>
+            <td>${contato.email}</td>
+            <td>${contato.mensagem}</td>
+            <td>${contato.data_envio}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      })
+      .catch(err => {
+        alert("Erro ao carregar contatos");
+        console.error(err);
+      });
+  </script>
+</body>
+</html>

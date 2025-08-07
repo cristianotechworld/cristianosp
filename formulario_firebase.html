@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Formulário Firebase</title>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+  <h1>Contato - Firebase</h1>
+  <form id="formulario">
+    <input type="text" id="nome" placeholder="Seu nome" required /><br>
+    <input type="email" id="email" placeholder="Seu email" required /><br>
+    <textarea id="mensagem" placeholder="Sua mensagem" required></textarea><br>
+    <button type="submit">Enviar</button>
+  </form>
+
+  <script>
+    var firebaseConfig = {
+      apiKey: "SUA_API_KEY",
+      authDomain: "SEU_PROJETO.firebaseapp.com",
+      databaseURL: "https://SEU_PROJETO.firebaseio.com",
+      projectId: "SEU_PROJETO",
+      storageBucket: "SEU_PROJETO.appspot.com",
+      messagingSenderId: "ID_MENSAGEM",
+      appId: "SEU_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    var database = firebase.database();
+
+    document.getElementById("formulario").addEventListener("submit", function(e) {
+      e.preventDefault();
+      database.ref("contatos").push({
+        nome: document.getElementById("nome").value,
+        email: document.getElementById("email").value,
+        mensagem: document.getElementById("mensagem").value,
+        data_envio: new Date().toISOString()
+      });
+      alert("Mensagem enviada!");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
